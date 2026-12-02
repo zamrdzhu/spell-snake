@@ -4,8 +4,10 @@
 // game/ and screenshots/ from beside this file to /output and writes /output/dossier.json,
 // the summary the judge reads, with the vendored make.fun library. The game itself: steer
 // a snake onto the letters of a target word, in order — the gold letter is the one you need
-// next, cream letters are decoys, and a wrong bite costs a life. Put 3 or 4 PNG or JPEG
-// screenshots in screenshots/ (the first by name is the cover) and run it.
+// next, cream letters are decoys, and a wrong bite costs a life. The screenshots are real
+// frames of the game staged by game/src/shots.js (?shot=start|play|end with a fixed seed),
+// so the same seed always gives the same frame. Put 3 or 4 PNG or JPEG screenshots in
+// screenshots/ (the first by name is the cover) and run it.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:

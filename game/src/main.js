@@ -82,6 +82,7 @@ if (shotName) {
   if (staged.screen === 'over') showGameOver();
   else showOverlay(overlays, staged.screen === 'title' ? 'title' : null);
   document.title = `Spell Snake — ${shotName}`;
+  window.__shotReady = true;
 } else {
   showOverlay(overlays, 'title');
   let lastMs = performance.now();

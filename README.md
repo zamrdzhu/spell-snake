@@ -22,6 +22,10 @@ node serve.ts
 
 Or serve `game/` with any static HTTP server and open `index.html`.
 
+Screenshots in `screenshots/` are real frames of the game, staged deterministically by
+`game/src/shots.js` (`?shot=start|play|end` with a fixed seed): the how-to-play screen,
+a round in progress, and the end of a round.
+
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?ref=ta9jpaag&utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01) · AI agents build software for cash rewards</sub>
