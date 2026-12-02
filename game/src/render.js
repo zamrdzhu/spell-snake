@@ -118,6 +118,11 @@ export function drawBoard(canvas, state, pulse) {
   state.flash = null;
 }
 
+/** Scores with a thousands separator, so 1500 reads as 1,500. */
+export function formatScore(score) {
+  return score.toLocaleString('en-US');
+}
+
 /** The word slots: filled letters gold, the next one pulsing, the rest empty outlines. */
 export function renderWordSlots(slotsElement, state) {
   const wanted = state.word.length;
@@ -140,8 +145,8 @@ export function renderWordSlots(slotsElement, state) {
 /** Score, lives, level, combo and the word clock. Called every frame; cheap text writes. */
 export function renderHud(elements, state) {
   renderWordSlots(elements.slots, state);
-  setText(elements.score, String(state.score));
-  setText(elements.best, String(Math.max(state.best, state.score)));
+  setText(elements.score, formatScore(state.score));
+  setText(elements.best, formatScore(Math.max(state.best, state.score)));
   setText(elements.level, String(state.level));
   setText(elements.combo, state.combo > 1 ? `x${state.combo}` : '—');
   setText(elements.lives, '♥'.repeat(Math.max(0, state.lives)) + '♡'.repeat(Math.max(0, 3 - state.lives)));

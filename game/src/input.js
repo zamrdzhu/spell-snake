@@ -1,7 +1,7 @@
 // Spell Snake: keyboard and on-screen controls. Arrow keys and WASD steer, Space pauses,
 // Enter starts or restarts, M mutes. The on-screen pad mirrors the same moves for mouse play.
 import { steer } from './world.js';
-import { toggleMute, unlockAudio } from './audio.js';
+import { playClick, toggleMute, unlockAudio } from './audio.js';
 
 const KEYS = {
   ArrowUp: { x: 0, y: -1 }, KeyW: { x: 0, y: -1 },
@@ -34,12 +34,15 @@ export function bindInput(state, actions) {
       actions.refreshMute(toggleMute());
     } else if (event.code === 'KeyP') {
       actions.togglePause();
+    } else if (event.code === 'KeyR' && state.screen === 'over') {
+      actions.start();
     }
   });
 
   for (const button of document.querySelectorAll('[data-move]')) {
     button.addEventListener('click', () => {
       unlockAudio();
+      playClick();
       const [dx, dy] = button.dataset.move.split(',').map(Number);
       if (state.screen === 'title' || state.screen === 'over') actions.start();
       steer(state, dx, dy);

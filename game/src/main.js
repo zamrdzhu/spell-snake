@@ -3,7 +3,7 @@
 import { CANVAS } from './config.js';
 import { playEvent } from './audio.js';
 import { bindInput } from './input.js';
-import { drawBoard, renderHud, showOverlay } from './render.js';
+import { drawBoard, formatScore, renderHud, showOverlay } from './render.js';
 import { stageShot } from './shots.js';
 import { createWorld, startGame, step } from './world.js';
 
@@ -48,9 +48,9 @@ function refreshMute(muted) {
 }
 
 function showGameOver() {
-  elements.finalScore.textContent = String(world.score);
+  elements.finalScore.textContent = formatScore(world.score);
   elements.finalWords.textContent = String(world.wordsDone);
-  elements.finalBest.textContent = String(world.best);
+  elements.finalBest.textContent = formatScore(world.best);
   showOverlay(overlays, 'over');
 }
 

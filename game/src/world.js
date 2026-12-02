@@ -1,8 +1,8 @@
 // Spell Snake: the whole game state and its rules. No drawing and no input here —
 // step() moves the snake, eats letters, runs the word clock and reports what happened
 // as events, so the renderer and the screenshot autopilot can both drive it.
-import { CLOCK, DECOYS, GRID, GRACE_MS, LIVES, SCORE, SPEED, WORD_LENGTH_FOR_LEVEL } from './config.js';
-import { mulberry32, nextInt, shuffled } from './random.js';
+import { CLOCK, DECOYS, GRID, GRACE_MS, LIVES, SCORE, SNAKE_START_LENGTH, SPEED, WORD_LENGTH_FOR_LEVEL } from './config.js';
+import { mulberry32, nextInt, pickExcluding, shuffled } from './random.js';
 import { wordsOfLength } from './words.js';
 
 export const EVENT_ATE = 'ate';
@@ -91,11 +91,14 @@ function spawnLetters(state) {
   const placed = [];
   const neededCell = freeCell(state);
   if (neededCell) placed.push({ ...neededCell, char: needed, needed: true });
-  const decoyPool = shuffled(state.random, decoyChars);
-  for (let index = 0; index < DECOYS && index < decoyPool.length; index += 1) {
+  const used = new Set();
+  for (let index = 0; index < DECOYS; index += 1) {
     const cell = freeCell(state);
     if (!cell) break;
-    placed.push({ ...cell, char: decoyPool[index], needed: false });
+    const char = pickExcluding(state.random, decoyChars, used);
+    if (char === null) break;
+    used.add(char);
+    placed.push({ ...cell, char, needed: false });
   }
   state.letters = placed;
 }
@@ -113,11 +116,10 @@ function startWord(state) {
 function resetSnake(state) {
   const centreY = Math.floor(GRID.rows / 2);
   const centreX = Math.floor(GRID.cols / 2);
-  state.snake = [
-    { x: centreX, y: centreY },
-    { x: centreX - 1, y: centreY },
-    { x: centreX - 2, y: centreY },
-  ];
+  state.snake = [];
+  for (let index = 0; index < SNAKE_START_LENGTH; index += 1) {
+    state.snake.push({ x: centreX - index, y: centreY });
+  }
   state.direction = { x: 1, y: 0 };
   state.queued = [];
   state.graceUntilMs = state.nowMs + GRACE_MS;

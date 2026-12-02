@@ -45,6 +45,7 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  position: relative;
   width: 34px;
   height: 38px;
   border-radius: 7px;
@@ -59,6 +60,12 @@ body {
   border-color: #f5c542;
   box-shadow: 0 0 0 2px rgba(245, 197, 66, 0.35), 0 0 14px rgba(245, 197, 66, 0.5);
   animation: pulse 0.9s ease-in-out infinite alternate;
+}
+/* A faint ghost of the letter the word needs next, so the target is readable at a glance. */
+.slot-next::after {
+  content: attr(data-letter);
+  position: absolute;
+  color: rgba(245, 197, 66, 0.3);
 }
 @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.08); } }
 

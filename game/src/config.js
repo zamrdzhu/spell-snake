@@ -6,6 +6,7 @@ export const CANVAS = { width: GRID.cols * GRID.cell, height: GRID.rows * GRID.c
 export const SPEED = { baseMs: 190, perLevelMs: 12, minMs: 95 };
 // Lives, and how long the snake is untouchable after a crash.
 export const LIVES = 3;
+export const SNAKE_START_LENGTH = 3;
 export const GRACE_MS = 2000;
 // Letters on the board besides the one the word needs right now.
 export const DECOYS = 3;

@@ -30,3 +30,9 @@ export function shuffled(random, list) {
 export function pick(random, list) {
   return list[nextInt(random, list.length)];
 }
+
+/** One item picked from `list`, skipping anything in `exclude` (a Set of values). */
+export function pickExcluding(random, list, exclude) {
+  const allowed = list.filter((item) => !exclude.has(item));
+  return allowed.length > 0 ? pick(random, allowed) : null;
+}

@@ -47,6 +47,11 @@ function twoNotes(first, second, durationMs = 90) {
   window.setTimeout(() => blip(second, durationMs), durationMs);
 }
 
+/** A soft click for buttons and the on-screen pad. */
+export function playClick() {
+  blip(520, 50, 'triangle', 0.07);
+}
+
 /** One sound per world event, so every move answers back. */
 export function playEvent(event) {
   if (event === 'ate') twoNotes(660, 880);
